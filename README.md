@@ -19,6 +19,10 @@ npm run dev
 
 Open http://localhost:3000.
 
+## Confirmed RSVP rule
+
+A household invitation is managed by one designated household representative. That representative submits attendance for the household members. Every attendee marked as attending receives a separate individual QR ticket.
+
 ## Important MVP status
 
 This first commit is the **visual foundation only**. The invitation-code form currently displays a demo message; it does not authenticate guests, save RSVPs, generate QR tickets or check guests in.
