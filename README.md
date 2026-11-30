@@ -16,6 +16,7 @@ A bilingual (English/French) wedding invitation website starter built with Next.
 2. Copy `.env.example` to `.env.local`.
 3. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in `.env.local`.
 4. In the Supabase Dashboard, open **SQL Editor**, create a new query, and run the migration at `supabase/migrations/202611300001_initial_wedding_schema.sql`.
+5. For server-side invitation lookup, add the project **secret key** as `SUPABASE_SECRET_KEY` in your local `.env.local` and in your deployment provider's server environment settings. Never prefix it with `NEXT_PUBLIC_` or commit it.
 
 Never put a database password, service-role key, or secret API key in browser code or commit it to GitHub. The initial migration enables RLS without public policies; the application must not read or write guest data directly from the browser until the authenticated server-side access policies and handlers are implemented.
 
@@ -54,3 +55,11 @@ Do not enter real guest information until the backend, access controls and priva
 - Guest-facing experience should work well when shared through WhatsApp
 
 Wedding date, venue, final schedule, RSVP deadline and final guest data remain to be supplied.
+
+## Invitation lookup API (initial)
+
+- `POST /api/invitations/lookup` accepts a high-entropy invitation code (32–256 URL-safe characters).
+- The API hashes the code with SHA-256 and looks up only the stored hash.
+- The raw invitation code is not stored in the database.
+- The endpoint returns household guest names, attendance and event details only after a valid code is found.
+- Public production launch still requires rate limiting, secure invitation-code issuance, RSVP submission, and end-to-end testing.
