@@ -70,15 +70,21 @@ create table public.household_rsvps (
   submitted_at timestamptz not null default now(),
   representative_note text,
   foreign key (submitted_by_guest_id, household_id)
-    references public.guests(id, household_id)
+    references public.guests(id, household_id),
+  unique (id, household_id)
 );
 
 create table public.guest_rsvp_responses (
   id uuid primary key default gen_random_uuid(),
-  household_rsvp_id uuid not null references public.household_rsvps(id) on delete cascade,
-  guest_id uuid not null unique references public.guests(id) on delete cascade,
+  household_rsvp_id uuid not null,
+  household_id uuid not null,
+  guest_id uuid not null unique,
   attendance public.guest_attendance not null check (attendance <> 'pending'),
-  responded_at timestamptz not null default now()
+  responded_at timestamptz not null default now(),
+  foreign key (household_rsvp_id, household_id)
+    references public.household_rsvps(id, household_id) on delete cascade,
+  foreign key (guest_id, household_id)
+    references public.guests(id, household_id) on delete cascade
 );
 
 create table public.guest_tickets (
