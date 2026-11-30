@@ -1,0 +1,43 @@
+# Marlyse & Alfred — Wedding Invitation
+
+A bilingual (English/French) wedding invitation website starter built with Next.js App Router, React and TypeScript.
+
+## Current implementation
+
+- Responsive charcoal, cream and champagne visual direction
+- English/French language switch
+- Wedding details placeholders (date and venue intentionally not invented)
+- Private invitation-code entry UI
+- RSVP call-to-action and demo-state feedback
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000.
+
+## Important MVP status
+
+This first commit is the **visual foundation only**. The invitation-code form currently displays a demo message; it does not authenticate guests, save RSVPs, generate QR tickets or check guests in.
+
+Next implementation milestones:
+1. Supabase project and database schema
+2. Guest and household invitation model
+3. Secure invitation-code lookup and RSVP persistence
+4. Individual QR ticket issuance
+5. Organizer dashboard, CSV import and seating assignments
+6. Door scanner with atomic check-in
+
+Do not enter real guest information until the backend, access controls and privacy rules are implemented.
+
+## Project decisions already established
+
+- Mixed invitation model: individuals and households
+- French and English interface
+- Initial target: approximately 300 invitees
+- Guest-facing experience should work well when shared through WhatsApp
+
+Wedding date, venue, final schedule, RSVP deadline and final guest data remain to be supplied.
