@@ -10,6 +10,15 @@ A bilingual (English/French) wedding invitation website starter built with Next.
 - Private invitation-code entry UI
 - RSVP call-to-action and demo-state feedback
 
+## Supabase setup
+
+1. In the Supabase Dashboard, open **Project Settings → API** and copy the Project URL and publishable key.
+2. Copy `.env.example` to `.env.local`.
+3. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in `.env.local`.
+4. In the Supabase Dashboard, open **SQL Editor**, create a new query, and run the migration at `supabase/migrations/202611300001_initial_wedding_schema.sql`.
+
+Never put a database password, service-role key, or secret API key in browser code or commit it to GitHub. The initial migration enables RLS without public policies; the application must not read or write guest data directly from the browser until the authenticated server-side access policies and handlers are implemented.
+
 ## Run locally
 
 ```bash
